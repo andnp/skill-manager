@@ -17,7 +17,7 @@ to [create-quality-jira-ticket](../create-quality-jira-ticket/SKILL.md) for the 
 drafting — do not draft titles, descriptions, or acceptance criteria yourself. Search and
 draft are separate phases with separate triggers: finishing the search phase does not cover
 the draft phase. Keep file paths, function names, and raw stack-trace text out of proposed
-ticket content unless strictly necessary for reproduction.
+ticket content, outside its Scope section, unless strictly necessary for reproduction.
 
 Keep Jira focused on real planning units. Do not mirror branches, checklists, or artifact trees unless they need independent tracking.
 
@@ -51,7 +51,7 @@ Recommend exactly one outcome unless the user asks for alternatives:
 - Standalone task for short, self-contained work.
 - New epic + initial task only for multi-week, multi-owner, or multi-slice work.
 
-Draft a concrete outcome-first title and a concise one- or two-paragraph description covering what, why, deliverable, and key constraints. Hold the draft when evidence is missing; do not invent facts or acceptance criteria.
+Draft a concrete outcome-first title and a description with What, Why and Scope sections. Hold the draft when evidence is missing; do not invent facts or acceptance criteria.
 
 Before any Jira mutation, show the recommendation, candidates considered, proposed titles, and draft content, then wait for explicit approval. After approval, use only the approved `corecli jira` create/update/move flows, preview writes with `--dry-run` when useful, and report resulting keys and links.
 

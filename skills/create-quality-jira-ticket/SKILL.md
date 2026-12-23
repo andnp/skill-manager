@@ -23,7 +23,7 @@ Turn rough notes into a clear Jira ticket, or tighten an existing draft without 
 
    ```text
    Title: <outcome-first title>
-   Description: <one or two short paragraphs>
+   Description: <What, Why and Scope sections>
    Epic: <selected epic, recommendation, or none>
    Duplicate check: <what was checked and result>
    Notes: <only useful context or open questions>
@@ -32,14 +32,35 @@ Turn rough notes into a clear Jira ticket, or tighten an existing draft without 
 
 When context, epic choice, duplicate handling, or ticket boundaries are unclear, stop and surface the recommendation or question before creating the ticket. After explicit approval, use the approved `corecli jira` create flow and report the resulting key and link.
 
+## Description structure
+
+Use these headings, in this order:
+
+```markdown
+## What
+<desired outcome or deliverable, affected workflow, key dependencies or constraints>
+
+## Why
+<problem, user or team impact, expected benefit>
+
+## Scope
+- Changes: <every app, service or library expected to change>
+- Approach: <known: name the fix or the existing pattern to follow; or: to be worked out>
+- Interfaces: <API, message, config field or database schema that other code depends on and that changes; or: none>
+- Repetition: <one change; or: the same change in about N places>
+- Undecided: <decisions the engineer still has to make; or: nothing>
+```
+
+Fill in Scope from the conversation and the code. Write "unknown" instead of guessing.
+
 ## Writing rules
 
 - Lead with what needs to change and why it matters; ground claims in supplied or gathered evidence, and keep implementation ideas in notes only when they add useful context.
 - Use a specific, outcome-first title. Include the affected workflow or user impact; omit story points, dates, and implementation details.
 - Write for a reader who may not have the codebase open: describe user-visible behavior, workflow, data, and impact instead of implementation structure.
-- Avoid function names, variable names, class names, file paths, module names, internal service names, and stack traces unless they are strictly necessary to identify an interface, compatibility boundary, or reproduction path.
+- Outside Scope, avoid function names, variable names, class names, file paths, module names, internal service names, and stack traces unless they are strictly necessary to identify an interface, compatibility boundary, or reproduction path.
 - When a low-level identifier is necessary, explain its role in plain language rather than assuming the reader knows the codebase.
-- Keep the description to one or two short paragraphs: explain the problem or desired outcome, then its impact, deliverable, relevant context, and key constraints.
+- Keep What and Why to one short paragraph each.
 - Keep tickets concise but complete: include enough context for a reader to understand the current problem, desired outcome, impact, and constraints without opening the codebase.
 - Use technical terms when they improve precision; keep all other wording simple and direct. Optimize for easy, effective communication rather than sounding impressive.
 - Avoid filler, buzzwords, fake certainty, and consultant-style phrasing.
@@ -62,7 +83,22 @@ Avoid vague buckets such as `Jira improvements`. A useful example is `Stabilize 
 
 Title: `Improve Jira sync reliability for parent links`
 
-Description: Parent-link syncing sometimes fails silently, leaving issue relationships incomplete and roadmap reporting unreliable. Improve the sync flow so these failures are handled consistently and surfaced clearly.
+Description:
+
+```markdown
+## What
+Handle failed parent-link syncs consistently and report them clearly.
+
+## Why
+Parent-link syncing sometimes fails silently, leaving issue relationships incomplete and roadmap reporting unreliable.
+
+## Scope
+- Changes: the Jira sync service
+- Approach: to be worked out; the cause of the failures is unknown
+- Interfaces: none
+- Repetition: one change
+- Undecided: where failures should be reported
+```
 
 **Avoid**
 

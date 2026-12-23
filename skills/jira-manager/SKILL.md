@@ -53,6 +53,6 @@ Recommend exactly one outcome unless the user asks for alternatives:
 
 Draft a concrete outcome-first title and a description with What, Why and Scope sections. Hold the draft when evidence is missing; do not invent facts or acceptance criteria.
 
-Before any Jira mutation, show the recommendation, candidates considered, proposed titles, and draft content, then wait for explicit approval. After approval, use only the approved `corecli jira` create/update/move flows, preview writes with `--dry-run` when useful, and report resulting keys and links.
+Before any Jira mutation, show the recommendation, candidates considered, proposed titles, component, team, and draft content, then wait for explicit approval. After approval, use only the approved `corecli jira` create/update/move flows, preview writes with `--dry-run` when useful, and report resulting keys and links. Pass `--component` and `--team` on every `corecli jira create` command.
 
 For batched description backfills or similar updates, request approval in batches of three or fewer.

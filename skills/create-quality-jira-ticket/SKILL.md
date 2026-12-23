@@ -24,6 +24,8 @@ Turn rough notes into a clear Jira ticket, or tighten an existing draft without 
    ```text
    Title: <outcome-first title>
    Description: <What, Why and Scope sections>
+   Component: <one component>
+   Team: <one team>
    Epic: <selected epic, recommendation, or none>
    Duplicate check: <what was checked and result>
    Notes: <only useful context or open questions>
@@ -67,6 +69,21 @@ Fill in Scope from the conversation and the code. Write "unknown" instead of gue
 - Do not pad tickets with mirrored branches, checklists, or artifacts unless they are independently tracked planning units.
 - Add acceptance criteria only when they are already known, requested, or obvious from the request. Do not invent formalities.
 - Treat story points as rough planning signals, not promises. Include them only when requested or already supplied, and distinguish ideal engineering time from elapsed team time when estimating.
+
+## Component and team
+
+Choose one component by where most of the work happens:
+
+| Component | Covers | Usual team |
+| --- | --- | --- |
+| Agent | CoreRL, agent libraries, training, exploration, agent config | Agent |
+| UI | CoreUI pages, charts, forms | Software |
+| Platform | CoreIO, Coredinator, TagDB, data storage and retention, certificates, installers | Software |
+| DevOps | CI, cloud and network access, developer and customer environments | Software |
+| Demo | Demo app and its simulators | Software |
+| Public Website | rlcore.ai website | Software |
+
+Use the usual team unless the user or the parent epic says otherwise. If two components fit equally well, ask which one.
 
 ## Epic guidance
 

@@ -68,7 +68,7 @@ Fill in Scope from the conversation and the code. Write "unknown" instead of gue
 - Avoid filler, buzzwords, fake certainty, and consultant-style phrasing.
 - Do not pad tickets with mirrored branches, checklists, or artifacts unless they are independently tracked planning units.
 - Add acceptance criteria only when they are already known, requested, or obvious from the request. Do not invent formalities.
-- Treat story points as rough planning signals, not promises. Include them only when requested or already supplied, and distinguish ideal engineering time from elapsed team time when estimating.
+- Do not estimate, suggest or ask for story points, and do not describe the ticket's size. Set points only when the user gives the number.
 
 ## Component and team
 
